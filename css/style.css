@@ -927,3 +927,7 @@ p {
         display: none;
     }
 }
+
+:root {
+    color-scheme: only light;
+}

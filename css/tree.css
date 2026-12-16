@@ -1425,3 +1425,57 @@ body[data-phase="assoc"] .progress {
         transition-duration: .01s;
     }
 }
+
+.garland {
+    --bulb-w: clamp(15px, 4.2vw, 18px);
+}
+
+.bulb:not(.is-on) .bulb__glass {
+    opacity: .55;
+}
+
+.bulb:not(.is-on) .bulb__body::before {
+    animation: none;
+}
+
+.bulb.is-on .bulb__glass {
+    box-shadow: 0 0 10px 3px var(--gl-gold);
+}
+
+.garland.is-rainbow .bulb.is-on .bulb__glass {
+    box-shadow: 0 0 10px 3px var(--bc);
+}
+
+.bulb__glow {
+    background: radial-gradient(circle closest-side,
+            color-mix(in srgb, var(--glow) 85%, transparent) 0,
+            color-mix(in srgb, var(--glow) 42%, transparent) 30%,
+            color-mix(in srgb, var(--glow) 12%, transparent) 62%,
+            transparent 100%);
+}
+
+.tree-halo {
+    inset: 0;
+    width: auto;
+    aspect-ratio: auto;
+    transform: none;
+    border-radius: 0;
+    background: radial-gradient(ellipse 90% 55% at 50% 58%,
+            color-mix(in srgb, var(--color-gold) 12%, transparent) 0,
+            color-mix(in srgb, var(--color-wine) 15%, transparent) 35%,
+            color-mix(in srgb, var(--color-wine) 8%, transparent) 60%,
+            color-mix(in srgb, var(--color-wine) 3%, transparent) 80%,
+            transparent 100%);
+}
+
+body.is-lit .tree__art {
+    filter: brightness(1) saturate(1) drop-shadow(0 0 18px color-mix(in srgb, var(--color-cranberry) 14%, transparent));
+}
+
+@media (max-width: 600px) {
+
+    .bg__orb--cranberry,
+    .bg__orb--wine {
+        opacity: .55;
+    }
+}
