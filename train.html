@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="dark">
+    <title>express</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/train.css">
+</head>
+
+<body class="page-train" data-phase="assemble">
+
+    <svg class="tr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="g-body-0" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-cranberry) 34%, var(--color-wine))" />
+                <stop offset="0.55" style="stop-color:var(--color-wine)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-wine) 56%, black)" />
+            </linearGradient>
+            <linearGradient id="g-body-1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-wine) 45%, var(--color-plum))" />
+                <stop offset="0.55" style="stop-color:var(--color-plum)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-plum) 55%, black)" />
+            </linearGradient>
+            <linearGradient id="g-body-2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--color-cranberry)" />
+                <stop offset="0.55"
+                    style="stop-color:color-mix(in srgb, var(--color-cranberry) 48%, var(--color-wine))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-wine) 48%, black)" />
+            </linearGradient>
+            <linearGradient id="g-body-3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-plum) 40%, var(--color-graphite))" />
+                <stop offset="0.55"
+                    style="stop-color:color-mix(in srgb, var(--color-graphite) 58%, var(--color-plum))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-graphite) 45%, black)" />
+            </linearGradient>
+            <linearGradient id="g-body-4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-wine) 70%, var(--color-plum))" />
+                <stop offset="0.55" style="stop-color:color-mix(in srgb, var(--color-wine) 34%, var(--color-plum))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-plum) 48%, black)" />
+            </linearGradient>
+            <linearGradient id="g-loco" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-plum) 34%, var(--color-graphite))" />
+                <stop offset="0.55"
+                    style="stop-color:color-mix(in srgb, var(--color-graphite) 80%, var(--color-plum))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-graphite) 40%, black)" />
+            </linearGradient>
+            <linearGradient id="g-roof" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-cream) 34%, var(--color-plum))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-plum) 50%, var(--color-graphite))" />
+            </linearGradient>
+            <linearGradient id="g-trim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color:var(--color-cream)" />
+                <stop offset="0.5" style="stop-color:color-mix(in srgb, var(--color-gold) 60%, var(--color-cream))" />
+                <stop offset="1" style="stop-color:var(--color-cream)" />
+            </linearGradient>
+            <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-gold) 72%, black)" />
+                <stop offset="0.5"
+                    style="stop-color:color-mix(in srgb, var(--color-soft-light) 40%, var(--color-gold))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-gold) 72%, black)" />
+            </linearGradient>
+            <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-cream) 40%, var(--color-graphite))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-graphite) 50%, var(--color-plum))" />
+            </linearGradient>
+            <linearGradient id="g-glass-off" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:color-mix(in srgb, var(--color-graphite) 55%, var(--color-plum))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-graphite) 60%, black)" />
+            </linearGradient>
+            <linearGradient id="g-glass-on" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color:var(--color-soft-light)" />
+                <stop offset="1"
+                    style="stop-color:color-mix(in srgb, var(--color-gold) 60%, var(--color-soft-light))" />
+            </linearGradient>
+            <radialGradient id="g-wheel" cx="0.4" cy="0.35" r="0.8">
+                <stop offset="0" style="stop-color:var(--color-cream)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-graphite) 80%, var(--color-gold))" />
+            </radialGradient>
+            <linearGradient id="sg-gold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0"
+                    style="stop-color:color-mix(in srgb, var(--color-soft-light) 55%, var(--color-gold))" />
+                <stop offset="0.5" style="stop-color:var(--color-gold)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-gold) 55%, var(--color-plum))" />
+            </linearGradient>
+            <linearGradient id="sg-cream" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" style="stop-color:var(--color-white)" />
+                <stop offset="0.55" style="stop-color:var(--color-cream)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-cream) 55%, var(--color-gold))" />
+            </linearGradient>
+            <linearGradient id="sg-wine" x1="0" y1="0" x2="0.3" y2="1">
+                <stop offset="0"
+                    style="stop-color:color-mix(in srgb, var(--color-cranberry) 82%, var(--color-soft-light))" />
+                <stop offset="0.5"
+                    style="stop-color:color-mix(in srgb, var(--color-cranberry) 40%, var(--color-wine))" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-wine) 55%, var(--color-plum))" />
+            </linearGradient>
+            <radialGradient id="sg-moon" cx="0.36" cy="0.32" r="0.85">
+                <stop offset="0" style="stop-color:var(--color-soft-light)" />
+                <stop offset="0.6" style="stop-color:var(--color-cream)" />
+                <stop offset="1" style="stop-color:color-mix(in srgb, var(--color-cream) 48%, var(--color-gold))" />
+            </radialGradient>
+            <radialGradient id="sg-sun" cx="0.4" cy="0.35" r="0.8">
+                <stop offset="0" style="stop-color:var(--color-soft-light)" />
+                <stop offset="0.55"
+                    style="stop-color:color-mix(in srgb, var(--color-gold) 60%, var(--color-soft-light))" />
+                <stop offset="1" style="stop-color:var(--color-gold)" />
+            </radialGradient>
+            <linearGradient id="sg-tail" x1="46" y1="46" x2="4" y2="4" gradientUnits="userSpaceOnUse">
+                <stop offset="0" style="stop-color:var(--color-gold)" stop-opacity="0.95" />
+                <stop offset="1" style="stop-color:var(--color-gold)" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="sg-tail2" x1="44" y1="48" x2="6" y2="18" gradientUnits="userSpaceOnUse">
+                <stop offset="0" style="stop-color:var(--color-cream)" stop-opacity="0.8" />
+                <stop offset="1" style="stop-color:var(--color-cream)" stop-opacity="0" />
+            </linearGradient>
+
+            <symbol id="st-moon" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="28" fill="url(#sg-moon)" class="sk-o" stroke-width="1.2" />
+                <circle cx="32" cy="32" r="28" fill="none" stroke="url(#sg-gold)" stroke-width="1.6" />
+                <circle cx="32" cy="32" r="24.4" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width=".7" />
+                <g class="sk-crater">
+                    <circle cx="22" cy="26" r="5.2" />
+                    <circle cx="40" cy="38" r="7" />
+                    <circle cx="29" cy="45" r="3" />
+                    <circle cx="43" cy="21" r="2.8" />
+                    <circle cx="17" cy="38" r="2.2" />
+                </g>
+                <path d="M13.5 25.5A19.5 19.5 0 0 1 30 12.8" fill="none" stroke="#fff" stroke-opacity=".8"
+                    stroke-width="2.2" stroke-linecap="round" />
+                <path d="M52 8.5Q52 13 56.5 13Q52 13 52 17.5Q52 13 47.5 13Q52 13 52 8.5Z" fill="url(#sg-gold)" />
+            </symbol>
+            <symbol id="st-sun" viewBox="0 0 64 64">
+                <g fill="none" style="stroke:color-mix(in srgb,var(--color-gold) 70%,var(--color-soft-light))"
+                    stroke-linecap="round">
+                    <path d="M32.00 11.50L32.00 1.50" stroke-width="2.5" />
+                    <path d="M42.25 14.25L45.00 9.48" stroke-width="1.7" />
+                    <path d="M49.75 21.75L58.41 16.75" stroke-width="2.5" />
+                    <path d="M52.50 32.00L58.00 32.00" stroke-width="1.7" />
+                    <path d="M49.75 42.25L58.41 47.25" stroke-width="2.5" />
+                    <path d="M42.25 49.75L45.00 54.52" stroke-width="1.7" />
+                    <path d="M32.00 52.50L32.00 62.50" stroke-width="2.5" />
+                    <path d="M21.75 49.75L19.00 54.52" stroke-width="1.7" />
+                    <path d="M14.25 42.25L5.59 47.25" stroke-width="2.5" />
+                    <path d="M11.50 32.00L6.00 32.00" stroke-width="1.7" />
+                    <path d="M14.25 21.75L5.59 16.75" stroke-width="2.5" />
+                    <path d="M21.75 14.25L19.00 9.48" stroke-width="1.7" />
+                </g>
+                <circle cx="32" cy="32" r="16.6" fill="none" stroke="url(#sg-gold)" stroke-width="1.2" />
+                <circle cx="32" cy="32" r="13" fill="url(#sg-sun)" class="sk-o" stroke-width="1" />
+                <path d="M24 27A10 10 0 0 1 33 20.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <circle cx="32" cy="32" r="13" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".6" />
+            </symbol>
+            <symbol id="st-bow" viewBox="0 0 64 64">
+                <path d="M30 33L19 55 25.5 51.5 28.5 58.5 34 36Z" fill="url(#sg-wine)" class="sk-o" />
+                <path d="M34 33L45 55 38.5 51.5 35.5 58.5 30 36Z" fill="url(#sg-wine)" class="sk-o" />
+                <path d="M29 29C21 15 6 12 5 24C4 37 19 41 29 34Z" fill="url(#sg-wine)" class="sk-o" />
+                <path d="M35 29C43 15 58 12 59 24C60 37 45 41 35 34Z" fill="url(#sg-wine)" class="sk-o" />
+                <path d="M10.5 23C13 18 20 18.5 25.5 26" fill="none" stroke="#fff" stroke-opacity=".5"
+                    stroke-width="1.6" stroke-linecap="round" />
+                <path d="M53.5 23C51 18 44 18.5 38.5 26" fill="none" stroke="#fff" stroke-opacity=".5"
+                    stroke-width="1.6" stroke-linecap="round" />
+                <path d="M9 28C14 31 21 32 27 31M55 28C50 31 43 32 37 31" fill="none" stroke="url(#sg-gold)"
+                    stroke-width=".9" stroke-opacity=".9" stroke-linecap="round" />
+                <rect x="26.5" y="25.5" width="11" height="12.5" rx="4.2" fill="url(#sg-gold)" class="sk-o" />
+                <path d="M29.5 29.5Q32 27.6 34.5 29.5" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"
+                    stroke-linecap="round" />
+            </symbol>
+            <symbol id="st-star" viewBox="0 0 64 64">
+                <path
+                    d="M32.00 8.00L38.58 24.94L56.73 25.97L42.65 37.46L47.28 55.03L32.00 45.20L16.72 55.03L21.35 37.46L7.27 25.97L25.42 24.94Z"
+                    fill="url(#sg-gold)" class="sk-o" stroke-width="2.4" stroke-linejoin="round" />
+                <path
+                    d="M32.00 8.00L38.58 24.94L56.73 25.97L42.65 37.46L47.28 55.03L32.00 45.20L16.72 55.03L21.35 37.46L7.27 25.97L25.42 24.94Z"
+                    fill="url(#sg-gold)" stroke="url(#sg-gold)" stroke-width="1.6" stroke-linejoin="round" />
+                <path d="M32.00 34.00L32.00 8.00L38.58 24.94Z" fill="#3a1f28" fill-opacity=".22" />
+                <path d="M32.00 34.00L56.73 25.97L42.65 37.46Z" fill="#3a1f28" fill-opacity=".22" />
+                <path d="M32.00 34.00L47.28 55.03L32.00 45.20Z" fill="#3a1f28" fill-opacity=".22" />
+                <path d="M32.00 34.00L16.72 55.03L21.35 37.46Z" fill="#3a1f28" fill-opacity=".22" />
+                <path d="M32.00 34.00L7.27 25.97L25.42 24.94Z" fill="#3a1f28" fill-opacity=".22" />
+                <path d="M32 34L32.0 8.0M32 34L47.3 55.0M32 34L16.7 55.0" stroke="#fff" stroke-opacity=".35"
+                    stroke-width=".6" />
+                <path d="M27 21.5L32 10.5" stroke="#fff" stroke-opacity=".8" stroke-width="1.6"
+                    stroke-linecap="round" />
+            </symbol>
+            <symbol id="st-heart" viewBox="0 0 64 64">
+                <path
+                    d="M32 56C11 41 6.5 27.5 14 18.5C21 10.5 30 14.5 32 22C34 14.5 43 10.5 50 18.5C57.5 27.5 53 41 32 56Z"
+                    fill="url(#sg-wine)" class="sk-o" stroke-width="1.4" />
+                <path
+                    d="M32 56C11 41 6.5 27.5 14 18.5C21 10.5 30 14.5 32 22C34 14.5 43 10.5 50 18.5C57.5 27.5 53 41 32 56Z"
+                    fill="none" stroke="url(#sg-gold)" stroke-width="1.5" />
+                <path d="M32 51C16 38.5 12 28 17.6 21.6" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1"
+                    stroke-linecap="round" />
+                <path d="M15.5 24C16.5 19.5 21 17.5 25 20" fill="none" stroke="#fff" stroke-opacity=".7"
+                    stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="29.6" cy="23.6" r="1.3" fill="#fff" fill-opacity=".8" />
+            </symbol>
+            <symbol id="st-sparkle" viewBox="0 0 64 64">
+                <path d="M32 3C33.4 21 43 30.6 61 32C43 33.4 33.4 43 32 61C30.6 43 21 33.4 3 32C21 30.6 30.6 21 32 3Z"
+                    fill="url(#sg-cream)" class="sk-o" stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M32 3C33.4 21 43 30.6 61 32C43 33.4 33.4 43 32 61C30.6 43 21 33.4 3 32C21 30.6 30.6 21 32 3Z"
+                    fill="none" stroke="url(#sg-gold)" stroke-width="1.3" stroke-linejoin="round" />
+                <path d="M32 17Q33 31 47 32Q33 33 32 47Q31 33 17 32Q31 31 32 17Z" fill="url(#sg-gold)" opacity=".9" />
+                <circle cx="32" cy="32" r="2.6" fill="#fff" />
+                <path d="M52 9Q52.6 14.4 58 15Q52.6 15.6 52 21Q51.4 15.6 46 15Q51.4 14.4 52 9Z" fill="url(#sg-gold)" />
+                <circle cx="12" cy="50" r="1.6" fill="url(#sg-gold)" />
+                <circle cx="54" cy="48" r="1.1" fill="url(#sg-cream)" />
+            </symbol>
+            <symbol id="st-crescent" viewBox="0 0 64 64">
+                <path d="M29.10 9.09A25 25 0 1 0 50.46 42.65A20 20 0 0 1 29.10 9.09Z" fill="url(#sg-gold)" class="sk-o"
+                    stroke-width="1.2" stroke-linejoin="round" />
+                <path d="M10 40A19 19 0 0 1 14.5 22" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <path d="M46 20Q46.9 28 55 29Q46.9 30 46 38Q45.1 30 37 29Q45.1 28 46 20Z" fill="url(#sg-cream)"
+                    class="sk-o" stroke-width=".8" />
+                <circle cx="53" cy="48" r="1.5" fill="url(#sg-gold)" />
+                <circle cx="35" cy="52" r="1" fill="url(#sg-cream)" />
+            </symbol>
+            <symbol id="st-comet" viewBox="0 0 64 64">
+                <path d="M38 41C27 31 15 19 3 4C19 11 38 21 54 38Z" fill="url(#sg-tail)" />
+                <path d="M34 51C22 42 13 36 5 24C18 30 33 38 45 47Z" fill="url(#sg-tail2)" opacity=".7" />
+                <path d="M44 38C32 27 22 18 14 6" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8"
+                    stroke-linecap="round" />
+                <circle cx="46" cy="46" r="11" fill="url(#sg-sun)" class="sk-o" stroke-width="1.2" />
+                <circle cx="46" cy="46" r="11" fill="none" stroke="url(#sg-gold)" stroke-width="1.2" />
+                <path d="M39 42A8 8 0 0 1 45 37" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.8"
+                    stroke-linecap="round" />
+                <path d="M20 36Q20.5 40 24.5 40.5Q20.5 41 20 45Q19.5 41 15.5 40.5Q19.5 40 20 36Z"
+                    fill="url(#sg-cream)" />
+                <circle cx="12" cy="14" r="1.2" fill="url(#sg-cream)" />
+                <circle cx="26" cy="10" r="1" fill="url(#sg-gold)" />
+            </symbol>
+        </defs>
+    </svg>
+
+    <canvas id="tr-sky" aria-hidden="true"></canvas>
+
+    <main class="tr-page" id="tr-page">
+
+        <header class="tr-head" id="tr-head">
+            <div class="tr-sign" role="img" aria-label="Lunar Express. Destination: 2027">
+                <span class="tr-sign__name">ЛУННЫЙ ЭКСПРЕСС</span>
+                <span class="tr-sign__dest">СТАНЦИЯ <b>2027</b></span>
+            </div>
+            <h1 class="tr-head__title" id="tr-title">Тебе пора отправляться</h1>
+            <p class="tr-head__sub" id="tr-sub">Но сначала нужно подготовить поезд к путешествию</p>
+            <p class="tr-head__hint" id="tr-hint-wrap">
+                <span class="tr-orn" aria-hidden="true"><u></u><i></i></span>
+                <em id="tr-hint">Расставь вагончики и, если хочешь, укрась их</em>
+                <span class="tr-orn tr-orn--r" aria-hidden="true"><i></i><u></u></span>
+            </p>
+        </header>
+
+        <!-- Станция: локомотив, места для вагонов и сами вагоны создаёт js/train.js -->
+        <section class="tr-stage" id="tr-stage" aria-label="Железнодорожная станция">
+            <div class="tr-world" id="tr-world"></div>
+
+            <!-- Кнопки встают на место платформы, где стояли вагоны: к этому моменту она уже пуста -->
+            <div class="tr-dock" id="tr-dock">
+                <button class="tr-confirm" id="tr-confirm" type="button" aria-label="Подтвердить сборку поезда" inert>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                        <path d="M5 12.8l4.4 4.4L19 7.4" />
+                    </svg>
+                </button>
+                <button class="btn tr-go" id="tr-go" type="button" inert><span>Отправить поезд</span></button>
+            </div>
+        </section>
+
+
+        <aside class="tr-deco" id="tr-deco" aria-label="Украшения для вагонов">
+            <div class="tr-deco__head">
+                <span class="tr-orn" aria-hidden="true"><u></u><i></i></span>
+                <h2 class="tr-deco__title">Укрась свой поезд</h2>
+                <span class="tr-orn tr-orn--r" aria-hidden="true"><i></i><u></u></span>
+            </div>
+            <p class="tr-deco__sub" id="tr-deco-sub">
+                <svg class="tr-deco__ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path
+                        d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" />
+                </svg>
+                <span>Перетащи украшение на любой вагончик</span>
+            </p>
+            <div class="tr-deco__grid" id="tr-deco-grid" role="list"></div>
+        </aside>
+
+        <section class="tr-cinema" id="tr-cinema" aria-label="Видео" inert>
+            <div class="tr-cinema__frame" id="v-frame">
+                <video class="tr-video" id="vid" playsinline preload="metadata"></video>
+
+                <div class="tr-cover" id="v-cover">
+                    <div class="tr-cover__art" id="v-cover-art"></div>
+                    <p class="tr-cover__title" id="v-cover-title"></p>
+                    <button class="tr-cover__play" id="v-cover-play" type="button" aria-label="Смотреть видео">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M8 5.5v13l11-6.5z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="tr-vc" id="v-controls">
+                    <button class="tr-vc__btn" id="v-play" type="button" aria-label="Играть">
+                        <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M8 5.5v13l11-6.5z" />
+                        </svg>
+                        <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" />
+                        </svg>
+                    </button>
+                    <span class="tr-vc__time" id="v-cur">0:00</span>
+                    <input class="tr-range" id="v-seek" type="range" min="0" max="1000" value="0" step="1"
+                        aria-label="Перемотка видео">
+                    <span class="tr-vc__time" id="v-dur">0:00</span>
+                    <input class="tr-range tr-range--vol" id="v-vol" type="range" min="0" max="100" value="80" step="1"
+                        aria-label="Громкость видео">
+                    <button class="tr-vc__btn" id="v-replay" type="button" aria-label="Смотреть сначала">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4v4.5H9" />
+                        </svg>
+                    </button>
+                    <button class="tr-vc__btn" id="v-full" type="button" aria-label="На весь экран">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="tr-cinema__foot">
+                <button class="btn tr-next" id="v-next" type="button" inert><span>Дальше</span></button>
+            </div>
+        </section>
+
+        <div class="tr-player" id="player" role="group" aria-label="Музыкальный плеер" inert>
+            <button class="tr-player__play" id="p-play" type="button" aria-label="Играть">
+                <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5.5v13l11-6.5z" />
+                </svg>
+                <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" />
+                </svg>
+            </button>
+
+            <div class="tr-player__main">
+                <p class="tr-player__title"><span>My Moon My Man</span><em>Feist</em></p>
+                <div class="tr-player__seekrow">
+                    <span class="tr-player__time" id="p-cur">0:00</span>
+                    <input class="tr-range" id="p-seek" type="range" min="0" max="1000" value="0" step="1"
+                        aria-label="Перемотка">
+                    <span class="tr-player__time" id="p-dur">0:00</span>
+                </div>
+            </div>
+
+            <div class="tr-player__vol">
+                <svg class="ico ico-vol" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+                    <path class="ico-wave" d="M15.2 9a4.2 4.2 0 0 1 0 6" />
+                    <path class="ico-wave" d="M17.6 6.6a7.6 7.6 0 0 1 0 10.8" />
+                </svg>
+                <input class="tr-range tr-range--vol" id="p-vol" type="range" min="0" max="100" value="70" step="1"
+                    aria-label="Громкость">
+            </div>
+        </div>
+
+        <div class="tr-steam" id="tr-steam" aria-hidden="true"></div>
+    </main>
+
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <div class="veil is-on is-page" id="veil" aria-hidden="true"></div>
+    <div class="flash" id="flash" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/main.js" defer></script>
+    <script src="js/train.js" defer></script>
+</body>
+
+</html>
