@@ -896,34 +896,46 @@ body.has-player .lp {
     pointer-events: none;
 }
 
-/* ===== Телефон: тёмное письмо и бумажки ===== */
+
 @media (max-width: 600px) {
     .paper {
-        background: linear-gradient(170deg, #49323C, #2C2A31);
-        color: #F5EBDD;
+        background:
+            radial-gradient(120% 45% at 50% 0%, rgb(227 197 138 / .22), transparent 70%),
+            linear-gradient(170deg, #7A3F4E, #5A2E3D 55%, #46242F);
+        color: #FFF4E6;
+        box-shadow: 0 20px 50px rgb(0 0 0 / .4), 0 0 40px rgb(227 197 138 / .15);
+    }
+
+    .paper::before {
+        border-color: rgb(227 197 138 / .6);
     }
 
     .paper h2,
     .paper .paper__sign {
-        color: #E3C58A;
+        color: #F2D9A6;
+    }
+
+    .paper .ornament span {
+        background: linear-gradient(90deg, transparent, #E3C58A);
     }
 
     .ck__slip p {
-        background: #49323C;
-        color: #F5EBDD;
+        background: linear-gradient(180deg, #7A3F4E, #5A2E3D);
+        color: #FFF4E6;
+        border-color: #E3C58A;
     }
 
     .sec__title {
         background: none;
-        color: #E3C58A;
-        -webkit-text-fill-color: #E3C58A;
+        color: #F2D9A6;
+        -webkit-text-fill-color: #F2D9A6;
     }
 
     #bottle path[fill="var(--color-soft-light)"] {
-        fill: #2C2A31;
+        fill: #5A2E3D;
     }
 
     #bottle text {
-        fill: #F5EBDD;
+        fill: #FFF4E6;
     }
 }
